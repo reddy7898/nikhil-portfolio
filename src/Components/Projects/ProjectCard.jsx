@@ -1,39 +1,56 @@
-import React from "react";
-import bannerImg from "../../assets/photo-C8q0KQHG.webp";
+import { FiExternalLink } from "react-icons/fi";
 
-const ProjectCard = ({ title, main, image, link, tech }) => {
-  return (
-    <div className="p-3 md:p-6 flex flex-col w-80 bg-[#0c0e19] shadow-xl shadow-slate-900 rounded-2xl">
-      <img
-        className="p-4 w-full h-20 object-cover rounded-xl"
-        src={image || bannerImg}
-        alt={title}
-      />
-      <h3 className="px-4 text-xl md:text-2xl font-bold leading-normal">{title}</h3>
-      <p className="px-4 text-sm md:text-md leading-tight py-2">{main}</p>
+const initials = (title) =>
+  title
+    .split(/\s+/)
+    .filter((w) => /^[A-Za-z]/.test(w))
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join("");
 
-      {tech && (
-        <div className="flex flex-wrap gap-2 px-4 pt-1 pb-3">
-          {tech.map((t, idx) => (
-            <span key={idx} className="bg-slate-800 text-green-300 px-2 py-1 rounded-full text-xs">{t}</span>
+const ProjectCard = ({ title, org, period, description, link, linkLabel = "View", tech = [] }) => (
+  <article className="flex flex-col overflow-hidden rounded-2xl bg-[#0c0e19] shadow-xl shadow-slate-900 transition hover:-translate-y-1">
+    <div className="flex h-40 items-center justify-center bg-white/5 p-6">
+      <span
+        aria-hidden="true"
+        className="flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-green-400 to-emerald-700 text-2xl font-extrabold text-black"
+      >
+        {initials(title)}
+      </span>
+    </div>
+    <div className="flex flex-1 flex-col p-6">
+      <h3 className="text-xl font-bold">{title}</h3>
+      {(org || period) && (
+        <p className="mt-1 text-xs text-gray-400">
+          {org}
+          {org && period && " · "}
+          {period}
+        </p>
+      )}
+      <p className="mt-3 flex-1 text-sm leading-relaxed text-gray-300">{description}</p>
+
+      {tech.length > 0 && (
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tech stack">
+          {tech.map((t) => (
+            <li key={t} className="rounded-full bg-slate-800 px-2.5 py-1 text-xs text-green-300">
+              {t}
+            </li>
           ))}
-        </div>
+        </ul>
       )}
 
-      <div className="mt-2 p-2 md:p-4 flex gap-2 md:gap-4">
-        {link && (
-          <a
-            href={link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="md:mt-10 text-white py-2 px-3 text-sm md:text-lg md:py-2 md:px-4 hover:opacity-85 duration-300 hover:scale-105 font-semibold rounded-3xl bg-[#465697]"
-          >
-            Demo
-          </a>
-        )}
-      </div>
+      {link && (
+        <a
+          href={link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-[#465697] px-4 py-2 text-sm font-semibold transition hover:opacity-90"
+        >
+          {linkLabel} <FiExternalLink aria-hidden="true" />
+        </a>
+      )}
     </div>
-  );
-};
+  </article>
+);
 
 export default ProjectCard;

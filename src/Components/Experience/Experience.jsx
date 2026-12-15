@@ -1,52 +1,63 @@
-import { FaJs, FaReact, FaHtml5 } from "react-icons/fa";
-import { SiPhp, SiLaravel, SiTailwindcss, SiMysql ,SiRedis, SiMongodb} from "react-icons/si";
-import { FaBuilding } from "react-icons/fa";
 import { TbBuildingSkyscraper } from "react-icons/tb";
+import { FaGraduationCap } from "react-icons/fa";
+import SectionHeading from "../SectionHeading";
+import { education, experience } from "../../data/portfolio";
 
-const Experience = () => {
-  return (
-    <div id="Experience" className="p-10 md:p-24">
-      <h1 className="text-2xl md:text-4xl text-white font-bold mb-6">Experience</h1>
-      <div className="flex flex-wrap items-center justify-around">
-        <div className="flex flex-wrap md:w-2/5 gap-6 md:p-12 py-10">
-          <span className="p-3 bg-zinc-950 flex items-center rounded-2xl"><SiPhp color="#E34F26" size={50} /></span>
-          <span className="p-3 bg-zinc-950 flex items-center rounded-2xl"><SiLaravel color="#1572B6" size={50} /></span>
-          <span className="p-3 bg-zinc-950 flex items-center rounded-2xl"><FaReact color="#61DAFB" size={50} /></span>
-          <span className="p-3 bg-zinc-950 flex items-center rounded-2xl"><FaJs color="#F7DF1E" size={50} /></span>
-          <span className="p-3 bg-zinc-950 flex items-center rounded-2xl"><SiMongodb color="#F24E1E" size={50} /></span>
-          <span className="p-3 bg-zinc-950 flex items-center rounded-2xl"><SiTailwindcss color="#47A248" size={50} /></span>
-          <span className="p-3 bg-zinc-950 flex items-center rounded-2xl"><FaHtml5 color="#FF4438" size={50} /></span>
-          <span className="p-3 bg-zinc-950 flex items-center rounded-2xl"><SiMysql color="#336791" size={50} /></span>
-        </div>
+const Dot = ({ Icon }) => (
+  <span className="absolute -left-[2.85rem] top-5 flex h-7 w-7 items-center justify-center rounded-full bg-green-500 text-black">
+    <Icon size={15} aria-hidden="true" />
+  </span>
+);
 
-        <div className="md:w-1/2 space-y-6">
-          <div className="flex gap-6 bg-slate-950 bg-opacity-45 rounded-lg p-4 items-center">
-            <TbBuildingSkyscraper color="#4ADE80" size={50} />
-            <div className="text-white">
-              <h2 className="text-xl font-semibold">Safran India Pvt Ltd</h2>
-              <p className="text-sm font-thin">2024 – Present</p>
-              <ul className="text-sm mt-2 list-disc list-inside">
-                <li>Full Stack Developer working on internal aviation tools.</li>
-                <li>Symfony, MySQL, REST APIs & deployment pipelines.</li>
-              </ul>
+const Experience = () => (
+  <section id="experience" className="mx-auto max-w-6xl px-6 py-20">
+    <SectionHeading eyebrow="Where I've worked" title="Experience" />
+    <ol className="relative ml-3 space-y-8 border-l border-green-400/30 pl-8">
+      {experience.map(({ company, client, role, period, location, points, tech = [] }) => (
+        <li key={company} className="relative">
+          <Dot Icon={TbBuildingSkyscraper} />
+          <article className="rounded-xl bg-slate-950/50 p-5 md:p-6">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+              <h3 className="text-lg font-semibold md:text-xl">{role}</h3>
+              <span className="text-sm text-gray-400">{period}</span>
             </div>
-          </div>
+            <p className="text-sm text-green-400">
+              {company}
+              {client && <span className="text-gray-400"> · {client}</span>}
+            </p>
+            {location && <p className="text-xs text-gray-500">{location}</p>}
 
-          <div className="flex gap-6 bg-slate-950 bg-opacity-45 rounded-lg p-4 items-center">
-            <FaBuilding color="#93C5FD" size={50} />
-            <div className="text-white">
-              <h2 className="text-xl font-semibold">LTIMindtree</h2>
-              <p className="text-sm font-thin">2021 – 2024</p>
-              <ul className="text-sm mt-2 list-disc list-inside">
-                <li>Worked on Allegiant Air Project</li>
-                <li>Handled core PHP, Laravel, ReactJS modules and integrations.</li>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-gray-300">
+              {points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+
+            {tech.length > 0 && (
+              <ul className="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
+                {tech.map((t) => (
+                  <li key={t} className="rounded-full bg-slate-800 px-2.5 py-1 text-xs text-green-300">
+                    {t}
+                  </li>
+                ))}
               </ul>
-            </div>
+            )}
+          </article>
+        </li>
+      ))}
+
+      <li className="relative">
+        <Dot Icon={FaGraduationCap} />
+        <article className="rounded-xl bg-slate-950/50 p-5 md:p-6">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+            <h3 className="text-lg font-semibold md:text-xl">{education.degree}</h3>
+            <span className="text-sm text-gray-400">{education.year}</span>
           </div>
-        </div>
-      </div>
-    </div>
-  );
-};
+          <p className="text-sm text-green-400">{education.school}</p>
+        </article>
+      </li>
+    </ol>
+  </section>
+);
 
 export default Experience;

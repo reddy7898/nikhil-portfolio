@@ -1,7 +1,9 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
+// `base` must match the GitHub Pages repo name.
 export default defineConfig({
-  base: '/nikhil-portfolio/',  // 👈 your repo name
-  plugins: [react()]
+  base: "/nikhil-portfolio/",
+  plugins: [react(), tailwindcss()],
 });

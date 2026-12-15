@@ -1,66 +1,46 @@
-import React from "react";
 import { MdOutlineEmail } from "react-icons/md";
-import { CiLinkedin } from "react-icons/ci";
-import { FaGithub ,FaGlobe} from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaGlobe } from "react-icons/fa";
+import { profile } from "../../data/portfolio";
 
-const Footer = () => {
-  return (
+const strip = (url) => url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 
-    <div
-    id="Footer"
-    className="flex flex-col md:flex-row justify-around bg-gradient-to-r from-gray-900 to-black text-white py-16 px-8 md:px-20 gap-10"
-    >
+const contacts = [
+  { Icon: MdOutlineEmail, href: `mailto:${profile.email}`, label: profile.email },
+  { Icon: FaLinkedin, href: profile.linkedin, label: strip(profile.linkedin) },
+  { Icon: FaGithub, href: profile.github, label: strip(profile.github) },
+  { Icon: FaGlobe, href: profile.website, label: strip(profile.website) },
+];
+
+const Footer = () => (
+  <footer id="contact" className="bg-gradient-to-r from-gray-900 to-black">
+    <div className="mx-auto flex max-w-6xl flex-col gap-10 px-6 py-16 md:flex-row md:justify-between">
       <div>
-        <h1 className="text-2xl md:text-6xl font-bold">Contact</h1>
-        <h3 className="text-sm md:text-2xl font-normal">
-          Feel Free To reach out!
-        </h3>
+        <h2 className="text-3xl font-bold md:text-5xl">Contact</h2>
+        <p className="mt-2 text-gray-300 md:text-xl">Feel free to reach out!</p>
       </div>
 
-      <ul className="text-sm md:text-xl space-y-2">
-  <li className="flex gap-2 items-center">
-    <MdOutlineEmail size={20} />
-    <a href="mailto:nikhil.duluri@gmail.com" className="hover:underline">
-      nikhilduluri@gmail.com
-    </a>
-  </li>
-  <li className="flex gap-2 items-center">
-    <CiLinkedin size={20} />
-    <a
-      href="https://linkedin.com/in/nikhil-duluri"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="hover:underline"
-    >
-      linkedin.com/in/nikhil-duluri
-    </a>
-  </li>
-  <li className="flex gap-2 items-center">
-    <FaGithub size={20} />
-    <a
-      href="https://github.com/reddy7898"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="hover:underline"
-    >
-      github.com/reddy7898
-    </a>
-  </li>
-  <li className="flex gap-2 items-center">
-    <FaGlobe size={20} />
-    <a
-      href="https://reddy7898.github.io/nikhil-portfolio/"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="hover:underline"
-    >
-      nikhil-duluri
-    </a>
-  </li>
-</ul>
-
+      <ul className="space-y-3 md:text-lg">
+        {contacts.map(({ Icon, href, label }) => {
+          const external = href.startsWith("http");
+          return (
+            <li key={href}>
+              <a
+                href={href}
+                {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+                className="flex items-center gap-3 break-all hover:text-green-400"
+              >
+                <Icon size={20} className="shrink-0" aria-hidden="true" />
+                {label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
     </div>
-  );
-};
+    <p className="border-t border-white/10 py-6 text-center text-sm text-gray-400">
+      © {new Date().getFullYear()} {profile.name}. All rights reserved.
+    </p>
+  </footer>
+);
 
 export default Footer;
